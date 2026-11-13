@@ -43,17 +43,19 @@ a:hover { color: var(--text); }
 .bar .prog { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--text); width: 0; }
 
 /* ---------- Hero ---------- */
-.hero { display: flex; flex-direction: column; min-height: var(--vh, 100vh); padding: 30px 56px 72px; }
-.hero nav { display: flex; gap: 30px; justify-content: flex-end; font-size: 15px; color: var(--muted); }
-.intro { margin-top: auto; padding-top: 80px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; height: var(--vh, 100vh); min-height: 680px; }
+.photo { position: relative; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 30%; display: block; }
+.side { display: flex; flex-direction: column; padding: 30px 56px 44px 64px; }
+.side nav { display: flex; gap: 30px; justify-content: flex-end; font-size: 15px; color: var(--muted); }
+.intro { margin: auto 0; }
 .intro h1 {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(60px, 10vw, 168px); line-height: .92; letter-spacing: -.02em; margin-bottom: 44px;
+  font-size: clamp(56px, 6.4vw, 104px); line-height: .95; letter-spacing: -.015em; margin-bottom: 34px;
 }
-.lede { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; padding-top: 30px; border-top: 1px solid var(--hair); }
-.lede p { font-size: 19px; line-height: 1.55; color: var(--soft); max-width: 640px; }
-.lede p + p { margin-top: 16px; }
-.contactline { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 17px; }
+.intro p { font-size: 19px; line-height: 1.55; color: var(--soft); max-width: 560px; }
+.intro p + p { margin-top: 16px; }
+.contactline { display: flex; flex-wrap: wrap; gap: 14px 28px; font-size: 16px; margin-top: 34px; }
 
 /* ---------- Sections ---------- */
 main { padding: 0 56px; }
@@ -96,6 +98,13 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 
 .ja { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; }
 .ja .say { font-size: clamp(48px, 5.6vw, 92px); line-height: 1; letter-spacing: -.01em; margin: 0; }
 .ja .flag { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
+#jamaica { position: relative; }
+#jamaica .fw { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.ja { position: relative; z-index: 1; }
+.flagbox { position: relative; }
+.flagbox .wave { display: none; position: absolute; left: 0; top: -6%; width: 100%; height: 112%; }
+.flagbox.live .wave { display: block; }
+.flagbox.live .flag { visibility: hidden; }
 
 /* Experience */
 .exp > div { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 24px; padding: 16px 0; font-size: 17px; }
@@ -130,9 +139,8 @@ footer .links { display: flex; gap: 20px; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
-  .hero { padding: 26px 36px 60px; }
-  .hero nav { gap: 20px; }
-  .lede { gap: 36px; }
+  .side { padding: 26px 36px 40px 40px; }
+  .side nav { gap: 20px; }
   .bar { padding: 14px 36px; }
   .bar nav { gap: 20px; }
   main { padding: 0 36px; }
@@ -147,13 +155,17 @@ footer .links { display: flex; gap: 20px; }
 
 /* ---------- Phone ---------- */
 @media (max-width: 760px) {
-  .hero { min-height: 0; padding: 16px 20px 0; }
-  .hero nav { justify-content: flex-start; gap: 20px; font-size: 14px; overflow-x: auto; white-space: nowrap; }
-  .intro { padding-top: 88px; }
-  .intro h1 { font-size: 64px; margin-bottom: 28px; }
-  .lede { grid-template-columns: 1fr; gap: 26px; padding-top: 24px; }
-  .lede p { font-size: 17px; }
-  .contactline { flex-direction: row; flex-wrap: wrap; gap: 12px 22px; font-size: 16px; }
+  .hero { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  .side { display: contents; }
+  .side nav {
+    order: -1; justify-content: flex-start; gap: 20px; padding: 16px 20px;
+    font-size: 14px; overflow-x: auto; white-space: nowrap;
+  }
+  .photo { aspect-ratio: 4 / 5; }
+  .intro { padding: 34px 20px 0; margin: 0; }
+  .intro h1 { font-size: 58px; margin-bottom: 24px; }
+  .intro p { font-size: 17px; }
+  .contactline { gap: 12px 22px; margin-top: 26px; }
 
   .bar { padding: 12px 20px; }
   .bar .nm { font-size: 19px; }

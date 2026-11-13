@@ -25,12 +25,14 @@
 </div>
 
 <header class="hero">
+  <div class="photo"><img src="headshot.jpg" alt="Shemar Stewart"></div>
+  <div class="side">
   <nav>
     <a href="#news">News</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
     <a href="#cv">CV</a><a href="#contact">Contact</a>
   </nav>
   <div class="intro">
-    <h1>Shemar J. Stewart</h1>
+    <h1>Shemar J.<br>Stewart</h1>
     <div class="lede">
       <div>
         <p>I'm a first-year Ph.D. student in Computer Science at William &amp; Mary. I work in natural language processing, mostly on getting large language models to answer questions over databases, and I'm also interested in the security of AI systems.</p>
@@ -42,6 +44,7 @@
         <a class="u" href="https://linkedin.com/in/shemar-stewart" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
+  </div>
   </div>
 </header>
 
@@ -62,13 +65,17 @@
   </section>
 
   <section id="jamaica" class="rv">
+    <canvas class="fw" aria-hidden="true"></canvas>
     <div class="ja">
       <h2 class="say">A Jamaica<br>mi come from</h2>
-      <svg class="flag" viewBox="0 0 12 6" role="img" aria-label="Flag of Jamaica">
-        <rect width="12" height="6" fill="#009B3A"/>
-        <path d="M0 0 6 3 0 6zM12 0 6 3 12 6z" fill="#000"/>
-        <path d="M0 0 12 6M12 0 0 6" stroke="#FED100" stroke-width="1"/>
-      </svg>
+      <div class="flagbox">
+        <svg class="flag" viewBox="0 0 12 6" role="img" aria-label="Flag of Jamaica">
+          <rect width="12" height="6" fill="#009B3A"/>
+          <path d="M0 0 6 3 0 6zM12 0 6 3 12 6z" fill="#000"/>
+          <path d="M0 0 12 6M12 0 0 6" stroke="#FED100" stroke-width="1"/>
+        </svg>
+        <canvas class="wave" aria-hidden="true"></canvas>
+      </div>
     </div>
   </section>
 
@@ -147,6 +154,107 @@
     if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("main section").forEach(s => sio.observe(s));
+
+  /* ---- Jamaica: waving flag + fireworks ---- */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const sec = $("jamaica"), box = sec.querySelector(".flagbox");
+    const fw = sec.querySelector(".fw"), fx = fw.getContext("2d");
+    const wv = box.querySelector(".wave"), wx = wv.getContext("2d");
+    let dpr = 1, FW = 0, FH = 0, flag, fwid = 0, fhgt = 0, pad = 0;
+
+    const drawFlag = (w, h) => {           // the flag, painted once off-screen
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const g = c.getContext("2d");
+      g.fillStyle = "#009B3A"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#000";
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(w / 2, h / 2); g.lineTo(0, h); g.fill();
+      g.beginPath(); g.moveTo(w, 0); g.lineTo(w / 2, h / 2); g.lineTo(w, h); g.fill();
+      g.strokeStyle = "#FED100"; g.lineWidth = h / 6;
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.moveTo(w, 0); g.lineTo(0, h); g.stroke();
+      return c;
+    };
+    const size = () => {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      const s = sec.getBoundingClientRect();
+      FW = fw.width = Math.round(s.width * dpr); FH = fw.height = Math.round(s.height * dpr);
+      const b = box.getBoundingClientRect();
+      fwid = Math.round(b.width * dpr); fhgt = Math.round(b.height * dpr); pad = Math.round(fhgt * .06);
+      wv.width = fwid; wv.height = fhgt + pad * 2;
+      flag = drawFlag(fwid, fhgt);
+    };
+    size(); addEventListener("resize", size);
+    box.classList.add("live");
+
+    const PALS = [["#FED100", "#FFE680", "#FFFFFF"], ["#00C04B", "#7CF0A4", "#FED100"], ["#FED100", "#00C04B"], ["#FFFFFF", "#FED100"]];
+    const rockets = [], sparks = [];
+    const launch = (tx, ty) => {
+      const x0 = tx + (Math.random() - .5) * 80 * dpr;
+      rockets.push({ x0, y0: FH, tx, ty, t: 0, dur: 38 + Math.random() * 18 });
+    };
+    const burst = (x, y) => {
+      const pal = PALS[Math.floor(Math.random() * PALS.length)];
+      const n = 90 + Math.floor(Math.random() * 50), sp = (3.2 + Math.random() * 2.2) * dpr;
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = sp * (.25 + Math.random() * .75);
+        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1,
+          decay: .008 + Math.random() * .01, c: pal[i % pal.length], r: (1.1 + Math.random() * 1.3) * dpr });
+      }
+    };
+    const randomShow = () => launch(FW * (.08 + Math.random() * .84), FH * (.12 + Math.random() * .45));
+    sec.addEventListener("pointerdown", e => {          // tap anywhere here to set one off
+      const s = sec.getBoundingClientRect();
+      launch((e.clientX - s.left) * dpr, (e.clientY - s.top) * dpr);
+    });
+
+    let visible = false, raf = 0, last = 0, next = 0, clock = 0;
+    const frame = now => {
+      const dt = Math.min(2.5, last ? (now - last) / 16.67 : 1); last = now; clock += dt / 60;
+
+      // waving flag: slice it into thin strips and ride each on a sine wave
+      wx.clearRect(0, 0, wv.width, wv.height);
+      const step = Math.max(2, Math.round(2 * dpr)), A = fhgt * .045;
+      for (let x = 0; x < fwid; x += step) {
+        const k = x / fwid, ph = k * 7 - clock * 3.2, reach = .12 + .88 * k;
+        const y = pad + Math.sin(ph) * A * reach, w = Math.min(step + 1, fwid - x);
+        wx.drawImage(flag, x, 0, w, fhgt, x, y, w, fhgt);
+        const l = Math.cos(ph) * reach;
+        wx.fillStyle = l > 0 ? `rgba(255,255,255,${l * .1})` : `rgba(0,0,0,${-l * .24})`;
+        wx.fillRect(x, y, step, fhgt);
+      }
+
+      // fireworks
+      if (visible && now > next) { randomShow(); if (Math.random() < .35) randomShow(); next = now + 500 + Math.random() * 700; }
+      fx.clearRect(0, 0, FW, FH);
+      fx.globalCompositeOperation = "lighter"; fx.lineCap = "round";
+      const at = (r, p) => { const e = 1 - Math.pow(1 - p, 2); return [r.x0 + (r.tx - r.x0) * e, r.y0 + (r.ty - r.y0) * e]; };
+      for (let i = rockets.length - 1; i >= 0; i--) {     // rising rocket with a short tail
+        const r = rockets[i]; r.t += dt;
+        const p = Math.min(1, r.t / r.dur), [x, y] = at(r, p), [tx, ty] = at(r, Math.max(0, p - .12));
+        fx.globalAlpha = .9; fx.strokeStyle = "#FFE680"; fx.lineWidth = 2 * dpr;
+        fx.beginPath(); fx.moveTo(tx, ty); fx.lineTo(x, y); fx.stroke();
+        if (p >= 1) { burst(x, y); rockets.splice(i, 1); }
+      }
+      const drag = Math.pow(.985, dt);
+      for (let i = sparks.length - 1; i >= 0; i--) {      // sparks: streaks that slow, fall and twinkle out
+        const s = sparks[i];
+        s.vx *= drag; s.vy = s.vy * drag + .035 * dpr * dt;
+        s.x += s.vx * dt; s.y += s.vy * dt; s.life -= s.decay * dt;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        fx.globalAlpha = s.life < .35 && Math.random() < .5 ? s.life * .3 : s.life;
+        fx.strokeStyle = s.c; fx.lineWidth = s.r;
+        fx.beginPath(); fx.moveTo(s.x - s.vx * 4, s.y - s.vy * 4); fx.lineTo(s.x, s.y); fx.stroke();
+      }
+      fx.globalAlpha = 1; fx.globalCompositeOperation = "source-over";
+
+      raf = (visible || sparks.length || rockets.length) ? requestAnimationFrame(frame) : 0;
+      if (!raf) last = 0;
+    };
+    new IntersectionObserver(es => es.forEach(e => {
+      const was = visible; visible = e.isIntersecting;
+      if (visible && !was) { size(); randomShow(); setTimeout(randomShow, 250); setTimeout(randomShow, 500); }
+      if (visible && !raf) raf = requestAnimationFrame(frame);
+    }), { threshold: .15 }).observe(sec);
+  }
 
   /* ---- Fade sections in as they scroll into view ---- */
   const rio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .08 });
