@@ -1,0 +1,5 @@
+# Not part of the live site — never uploaded to GitHub
+concepts/
+previews/
+*.docx
+.DS_Store
