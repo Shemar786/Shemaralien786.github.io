@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,17 +6,27 @@
 <title>Shemar J. Stewart</title>
 <meta name="description" content="Shemar J. Stewart is a Ph.D. student in Computer Science at William & Mary working on natural language processing and AI security.">
 <meta name="theme-color" content="#0F1B2E">
+<link rel="canonical" href="https://shemar786.github.io/Shemaralien786.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shemar J. Stewart">
+<meta property="og:description" content="Ph.D. student in Computer Science at William &amp; Mary working on natural language processing and AI security.">
+<meta property="og:url" content="https://shemar786.github.io/Shemaralien786.github.io/">
+<meta property="og:image" content="https://shemar786.github.io/Shemaralien786.github.io/headshot.jpg">
+<meta name="twitter:card" content="summary">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="headshot-1200.webp" imagesrcset="headshot-600.webp 600w, headshot-1200.webp 1200w, headshot-1800.webp 1800w" imagesizes="(max-width: 760px) 100vw, max(40vw, 100vh)" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
 
 <div class="bar" id="bar">
   <span class="nm">Shemar J. Stewart</span>
-  <nav>
+  <nav aria-label="Sections">
     <a href="#news">News</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
     <a href="#cv">CV</a><a href="#contact">Contact</a>
   </nav>
@@ -25,21 +35,24 @@
 </div>
 
 <header class="hero">
-  <div class="photo"><img src="headshot.jpg" alt="Shemar Stewart"></div>
+  <div class="photo"><picture>
+    <source type="image/webp" srcset="headshot-600.webp 600w, headshot-1200.webp 1200w, headshot-1800.webp 1800w" sizes="(max-width: 760px) 100vw, max(40vw, 100vh)">
+    <img src="headshot.jpg" alt="Shemar Stewart" width="1800" height="1800" fetchpriority="high">
+  </picture></div>
   <div class="side">
-  <nav>
+  <nav aria-label="Main">
     <a href="#news">News</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
     <a href="#cv">CV</a><a href="#contact">Contact</a>
   </nav>
   <div class="intro">
     <h1>Shemar J.<br>Stewart</h1>
+    <p class="role">Ph.D. Student in Computer Science, William &amp; Mary</p>
     <div class="lede">
       <div>
         <p>I'm a first-year Ph.D. student in Computer Science at William &amp; Mary. I work in natural language processing, mostly on getting large language models to answer questions over databases, and I'm also interested in the security of AI systems.</p>
         <p>Before W&amp;M, I studied computer science at Voorhees University and did research internships at the University of Notre Dame and Trinity Church in New York.</p>
       </div>
       <div class="contactline">
-        <a class="u" href="Shemar_Stewart_Resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <a class="u" href="https://github.com/Shemar786" target="_blank" rel="noopener">GitHub</a>
         <a class="u" href="https://linkedin.com/in/shemar-stewart" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -91,13 +104,10 @@
   </section>
 
   <section id="cv" class="rv">
-    <div class="cv">
-      <div>
-        <h2>CV</h2>
-        <p class="lead">My full CV has everything on this page plus my skills and graduate programs I've attended. Last updated July 2026.</p>
-        <a class="dl" href="Shemar_Stewart_Resume.pdf" download>Download CV (PDF)</a>
-      </div>
-      <div>
+    <h2>CV</h2>
+    <div>
+      <p class="lead">My education and honors are below. My full CV, with skills and the graduate programs I've attended, is available on request.</p>
+      <div class="cvcols">
         <div class="col"><h3>Education</h3><ul>
           <li>Ph.D., Computer Science, William &amp; Mary<span>2026 – </span></li>
           <li>B.S., Computer Science, Voorhees University<span>2026</span></li>
@@ -114,8 +124,10 @@
 
   <section id="contact" class="contact rv">
     <h2>Contact</h2>
-    <p>You can reach me on LinkedIn.</p>
-    <a class="big u" href="https://linkedin.com/in/shemar-stewart" target="_blank" rel="noopener">linkedin.com/in/shemar-stewart</a>
+    <div>
+      <p>You can reach me on LinkedIn.</p>
+      <a class="big u" href="https://linkedin.com/in/shemar-stewart" target="_blank" rel="noopener">linkedin.com/in/shemar-stewart</a>
+    </div>
   </section>
 </main>
 
@@ -124,6 +136,7 @@
   <span class="links">
     <a class="u" href="https://github.com/Shemar786" target="_blank" rel="noopener">GitHub</a>
     <a class="u" href="https://linkedin.com/in/shemar-stewart" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="u" href="#top">Back to top</a>
   </span>
 </footer>
 
